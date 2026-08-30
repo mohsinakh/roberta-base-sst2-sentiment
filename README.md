@@ -76,13 +76,6 @@ The notebook in `notebooks/finetune_roberta_sst2_sentiment.ipynb` walks through 
 .
 ├── notebooks/
 │   └── finetune_roberta_sst2_sentiment.ipynb   # the full tutorial notebook
-├── checkpoint-3750/                            # the best checkpoint, ready for the Hub
-│   ├── config.json                             # RoBERTa classification config (2 labels)
-│   ├── model.safetensors                       # fine-tuned weights
-│   ├── tokenizer.json                          # tokenizer data
-│   ├── tokenizer_config.json                   # tokenizer settings
-│   ├── trainer_state.json                      # training log (loss per step)
-│   └── README.md                               # the Hugging Face model card
 ├── scripts/
 │   ├── evaluate_sst2.py                        # evaluate the checkpoint on SST-2
 │   └── upload_to_hf.py                         # push the checkpoint to the Hub
@@ -90,6 +83,10 @@ The notebook in `notebooks/finetune_roberta_sst2_sentiment.ipynb` walks through 
 ├── .gitignore
 └── README.md
 ```
+
+> The trained model files (weights, config, tokenizer) are **not stored in this repository** — the `model.safetensors`
+> alone is ~500MB, over GitHub's 100MB per-file limit. They live on the Hugging Face Hub instead, at
+> `https://huggingface.co/mohsinakh/roberta-base-sst2-sentiment`, and are loaded via `from_pretrained`.
 
 ---
 
