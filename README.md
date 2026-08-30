@@ -12,17 +12,16 @@ This repository centers around `checkpoint-3750`, the final checkpoint produced 
 
 The model is published on the Hugging Face Hub so anyone can load it directly:
 
-```
-YOUR_USERNAME/roberta-base-sst2-sentiment
-```
+- Model: https://huggingface.co/mohsinakh/roberta-base-sst2-sentiment
+- Repo ID: `mohsinakh/roberta-base-sst2-sentiment`
 
-Replacing the placeholder above with the actual repo ID, loading it looks like this:
+Loading it looks like this:
 
 ```python
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-model = AutoModelForSequenceClassification.from_pretrained("YOUR_USERNAME/roberta-base-sst2-sentiment")
-tokenizer = AutoTokenizer.from_pretrained("YOUR_USERNAME/roberta-base-sst2-sentiment")
+model = AutoModelForSequenceClassification.from_pretrained("mohsinakh/roberta-base-sst2-sentiment")
+tokenizer = AutoTokenizer.from_pretrained("mohsinakh/roberta-base-sst2-sentiment")
 ```
 
 ---
@@ -119,17 +118,17 @@ from huggingface_hub import notebook_login
 
 notebook_login()  # enter a write token
 
-model.push_to_hub("YOUR_USERNAME/roberta-base-sst2-sentiment")
-tokenizer.push_to_hub("YOUR_USERNAME/roberta-base-sst2-sentiment")
+model.push_to_hub("mohsinakh/roberta-base-sst2-sentiment")
+tokenizer.push_to_hub("mohsinakh/roberta-base-sst2-sentiment")
 ```
 
-There is also a script in `scripts/upload_to_hf.py` if you prefer the command line. After this, the model is public at:
+There is also a script in `scripts/upload_to_hf.py` if you prefer the command line. The model for this repository is already live at:
 
 ```
-https://huggingface.co/YOUR_USERNAME/roberta-base-sst2-sentiment
+https://huggingface.co/mohsinakh/roberta-base-sst2-sentiment
 ```
 
-Before pushing, replace the `YOUR_USERNAME` and `<YOUR_...>` placeholders in this README and in `checkpoint-3750/README.md`.
+Just `git clone <YOUR_GIT_URL>` and you can start from there.
 
 ---
 
