@@ -128,15 +128,15 @@ There is also a script in `scripts/upload_to_hf.py` if you prefer the command li
 https://huggingface.co/mohsinakh/roberta-base-sst2-sentiment
 ```
 
-Just `git clone <YOUR_GIT_URL>` and you can start from there.
+Just `git clone https://github.com/mohsinakh/roberta-base-sst2-sentiment` and you can start from there.
 
 ---
 
 ## Reproducing locally
 
 ```bash
-git clone <YOUR_GIT_URL>
-cd <REPO_NAME>
+git clone https://github.com/mohsinakh/roberta-base-sst2-sentiment
+cd roberta-base-sst2-sentiment
 
 python -m venv .venv
 source .venv/bin/activate
