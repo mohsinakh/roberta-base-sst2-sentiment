@@ -1,0 +1,262 @@
+{
+ "original": {
+  "model": "mohsinakh/roberta-base-sst2-sentiment",
+  "test": {
+   "sst2": {
+    "accuracy": 83.72,
+    "macro_f1": 83.68,
+    "pos_neg": 83.72
+   },
+   "imdb": {
+    "accuracy": 80.4,
+    "macro_f1": 80.29,
+    "pos_neg": 80.4
+   },
+   "yelp": {
+    "accuracy": 87.4,
+    "macro_f1": 87.39,
+    "pos_neg": 87.4
+   },
+   "amazon": {
+    "accuracy": 85.2,
+    "macro_f1": 85.19,
+    "pos_neg": 85.2
+   },
+   "tweets": {
+    "accuracy": 42.57,
+    "macro_f1": 37.05,
+    "pos_neg": 83.68
+   },
+   "dynasent": {
+    "accuracy": 45.83,
+    "macro_f1": 36.66,
+    "pos_neg": 68.75
+   },
+   "reddit_agreed": {
+    "accuracy": 64.63,
+    "macro_f1": 49.64,
+    "pos_neg": 90.32
+   },
+   "UNSEEN_youtube_all": {
+    "accuracy": 58.28,
+    "macro_f1": 43.91,
+    "pos_neg": 81.62
+   },
+   "UNSEEN_youtube_clear": {
+    "accuracy": 73.42,
+    "macro_f1": 51.3,
+    "pos_neg": 87.21
+   },
+   "UNSEEN_digg_all": {
+    "accuracy": 58.59,
+    "macro_f1": 42.3,
+    "pos_neg": 80.69
+   },
+   "UNSEEN_digg_clear": {
+    "accuracy": 60.27,
+    "macro_f1": 46.45,
+    "pos_neg": 88.89
+   },
+   "UNSEEN_tweets2": {
+    "accuracy": 50.59,
+    "macro_f1": 42.39,
+    "pos_neg": 84.98
+   }
+  }
+ },
+ "public": {
+  "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+  "test": {
+   "sst2": {
+    "accuracy": 71.22,
+    "macro_f1": 79.73,
+    "pos_neg": 85.78
+   },
+   "imdb": {
+    "accuracy": 68.7,
+    "macro_f1": 75.73,
+    "pos_neg": 79.8
+   },
+   "yelp": {
+    "accuracy": 81.3,
+    "macro_f1": 84.74,
+    "pos_neg": 86.9
+   },
+   "amazon": {
+    "accuracy": 88.7,
+    "macro_f1": 91.73,
+    "pos_neg": 92.9
+   },
+   "tweets": {
+    "accuracy": 72.03,
+    "macro_f1": 72.16,
+    "pos_neg": 95.09
+   },
+   "dynasent": {
+    "accuracy": 65.23,
+    "macro_f1": 65.03,
+    "pos_neg": 77.33
+   },
+   "reddit_agreed": {
+    "accuracy": 81.95,
+    "macro_f1": 79.93,
+    "pos_neg": 94.37
+   },
+   "UNSEEN_youtube_all": {
+    "accuracy": 73.78,
+    "macro_f1": 70.83,
+    "pos_neg": 92.97
+   },
+   "UNSEEN_youtube_clear": {
+    "accuracy": 91.64,
+    "macro_f1": 88.38,
+    "pos_neg": 96.94
+   },
+   "UNSEEN_digg_all": {
+    "accuracy": 67.78,
+    "macro_f1": 66.16,
+    "pos_neg": 89.39
+   },
+   "UNSEEN_digg_clear": {
+    "accuracy": 87.21,
+    "macro_f1": 87.17,
+    "pos_neg": 95.29
+   },
+   "UNSEEN_tweets2": {
+    "accuracy": 71.31,
+    "macro_f1": 71.29,
+    "pos_neg": 92.54
+   }
+  }
+ },
+ "stage1": {
+  "model": "stage 1 (train.py)",
+  "test": {
+   "sst2": {
+    "accuracy": 95.53,
+    "macro_f1": 95.53,
+    "pos_neg": 95.53
+   },
+   "imdb": {
+    "accuracy": 95.5,
+    "macro_f1": 95.5,
+    "pos_neg": 95.5
+   },
+   "yelp": {
+    "accuracy": 97.6,
+    "macro_f1": 97.75,
+    "pos_neg": 97.8
+   },
+   "amazon": {
+    "accuracy": 97.2,
+    "macro_f1": 97.3,
+    "pos_neg": 97.2
+   },
+   "tweets": {
+    "accuracy": 71.3,
+    "macro_f1": 70.95,
+    "pos_neg": 94.1
+   },
+   "dynasent": {
+    "accuracy": 85.53,
+    "macro_f1": 85.53,
+    "pos_neg": 92.29
+   },
+   "reddit_agreed": {
+    "accuracy": 90.17,
+    "macro_f1": 88.97,
+    "pos_neg": 98.2
+   },
+   "UNSEEN_youtube_all": {
+    "accuracy": 71.34,
+    "macro_f1": 67.9,
+    "pos_neg": 92.72
+   },
+   "UNSEEN_youtube_clear": {
+    "accuracy": 87.94,
+    "macro_f1": 83.42,
+    "pos_neg": 95.54
+   },
+   "UNSEEN_digg_all": {
+    "accuracy": 62.58,
+    "macro_f1": 61.6,
+    "pos_neg": 86.83
+   },
+   "UNSEEN_digg_clear": {
+    "accuracy": 86.76,
+    "macro_f1": 87.08,
+    "pos_neg": 93.27
+   },
+   "UNSEEN_tweets2": {
+    "accuracy": 70.85,
+    "macro_f1": 70.9,
+    "pos_neg": 92.44
+   }
+  }
+ },
+ "final": {
+  "model": "mohsinakh/sentiment-sense-roberta-large",
+  "test": {
+   "sst2": {
+    "accuracy": 95.3,
+    "macro_f1": 95.3,
+    "pos_neg": 95.3
+   },
+   "imdb": {
+    "accuracy": 95.2,
+    "macro_f1": 95.2,
+    "pos_neg": 95.2
+   },
+   "yelp": {
+    "accuracy": 97.0,
+    "macro_f1": 97.1,
+    "pos_neg": 97.2
+   },
+   "amazon": {
+    "accuracy": 96.9,
+    "macro_f1": 97.0,
+    "pos_neg": 96.9
+   },
+   "tweets": {
+    "accuracy": 72.5,
+    "macro_f1": 72.59,
+    "pos_neg": 95.94
+   },
+   "dynasent": {
+    "accuracy": 84.4,
+    "macro_f1": 84.4,
+    "pos_neg": 91.28
+   },
+   "reddit_agreed": {
+    "accuracy": 88.48,
+    "macro_f1": 86.98,
+    "pos_neg": 97.97
+   },
+   "UNSEEN_youtube_all": {
+    "accuracy": 73.69,
+    "macro_f1": 70.42,
+    "pos_neg": 93.54
+   },
+   "UNSEEN_youtube_clear": {
+    "accuracy": 90.46,
+    "macro_f1": 86.89,
+    "pos_neg": 96.18
+   },
+   "UNSEEN_digg_all": {
+    "accuracy": 66.85,
+    "macro_f1": 65.15,
+    "pos_neg": 90.03
+   },
+   "UNSEEN_digg_clear": {
+    "accuracy": 89.04,
+    "macro_f1": 89.05,
+    "pos_neg": 94.95
+   },
+   "UNSEEN_tweets2": {
+    "accuracy": 71.45,
+    "macro_f1": 71.25,
+    "pos_neg": 92.78
+   }
+  }
+ }
+}
