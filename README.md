@@ -1,162 +1,127 @@
-# Fine-tuning RoBERTa on GLUE SST-2 for sentiment analysis
+# Sentiment Sense: sentiment models for reviews and social media
 
-A simple, reproducible walkthrough of fine-tuning `roberta-base` on the SST-2 sentiment dataset. The goal was to take a pretrained model, adapt it to a two-class sentiment task, and publish the result so it can be loaded with two lines of code.
+Training code, data preparation and honest test scores for two models:
 
-The final checkpoint from this run, `checkpoint-3750`, scores 83.83% accuracy on the SST-2 validation set.
-
----
-
-## The best result: checkpoint-3750
-
-This repository centers around `checkpoint-3750`, the final checkpoint produced during training. Training ran for 3 epochs (3,750 optimizer steps), and this last checkpoint reached the lowest training loss of the run, dropping from roughly 0.69 down to 0.36.
-
-The model is published on the Hugging Face Hub so anyone can load it directly:
-
-- Model: https://huggingface.co/mohsinakh/roberta-base-sst2-sentiment
-- Repo ID: `mohsinakh/roberta-base-sst2-sentiment`
-
-Loading it looks like this:
+| Model | Answers | Use it for |
+|---|---|---|
+| [`mohsinakh/sentiment-sense-roberta-large`](https://huggingface.co/mohsinakh/sentiment-sense-roberta-large) | negative, neutral, positive | comments, posts and reviews |
+| [`mohsinakh/roberta-base-sst2-sentiment`](https://huggingface.co/mohsinakh/roberta-base-sst2-sentiment) | negative, positive | the original SST-2 tutorial model |
 
 ```python
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
+from transformers import pipeline
 
-model = AutoModelForSequenceClassification.from_pretrained("mohsinakh/roberta-base-sst2-sentiment")
-tokenizer = AutoTokenizer.from_pretrained("mohsinakh/roberta-base-sst2-sentiment")
+classify = pipeline("text-classification", model="mohsinakh/sentiment-sense-roberta-large", truncation=True, max_length=256)
+classify(["This tutorial saved my weekend", "Is there a part two?", "Two hours I will never get back"])
 ```
 
----
-
-## What this project does
-
-- Loads the SST-2 dataset (Stanford Sentiment Treebank, the binary sentiment task from GLUE).
-- Fine-tunes `roberta-base` using the Hugging Face `Trainer`.
-- Trains on the first 6,000 review sentences for 3 epochs.
-- Saves a checkpoint every 500 steps, so `checkpoint-3750` ends up being the final and best model.
-- Evaluates the result on the held-out validation split.
-- Publishes the model to the Hugging Face Hub.
-
-The task is straightforward: given a movie-review sentence, predict whether the sentiment is positive (1) or negative (0).
-
----
+In the training data, links are written as `http` and user names as `@user`. Doing the same with your texts gives the most reliable results.
 
 ## Results
 
-| Metric | Value |
-|--------|-------|
-| Model | `roberta-base` (12 layers, ~125M parameters) |
-| Dataset | SST-2 (6,000 train / 872 validation / 1,821 test) |
-| Steps | 3 epochs x 1,250 = 3,750 |
-| Final training loss | 0.364 (started at 0.686) |
-| Validation accuracy | 83.83% (SST-2 dev, 872 examples) |
-| Published checkpoint | `checkpoint-3750` |
+Three-way accuracy in percent. The original model has no neutral answer, so it gets every neutral text wrong.
 
-The training loss over time:
+| Test set | Texts | Original model | Public tweet model | This model |
+|---|---|---|---|---|
+| YouTube comments ¹ | 3,406 | 58.3 | **73.8** | 73.7 |
+| Digg comments ¹ | 1,077 | 58.6 | **67.8** | 66.9 |
+| Second tweet set ¹ | 3,534 | 50.6 | 71.3 | **71.5** |
+| Tweets (TweetEval) | 3,000 | 42.6 | 72.0 | **72.5** |
+| Reddit, raters agree ² | 1,241 | 64.6 | 82.0 | **88.5** |
+| DynaSent | 4,320 | 45.8 | 65.2 | **84.4** |
+| SST-2 | 872 | 83.7 | 71.2 | **95.3** |
+| IMDB | 1,000 | 80.4 | 68.7 | **95.2** |
+| Yelp | 1,000 | 87.4 | 81.3 | **97.0** |
+| Amazon | 1,000 | 85.2 | 88.7 | **96.9** |
 
-| Step | Loss |
-|------|------|
-| 500 | 0.6855 |
-| 1,000 | 0.6077 |
-| 1,500 | 0.5445 |
-| 2,000 | 0.5054 |
-| 2,500 | 0.4521 |
-| 3,000 | 0.3854 |
-| 3,500 to 3,750 | 0.3636 to 0.364 |
+¹ No labels from this source were used for training. Unlabelled YouTube comments from a different data set were. The human ratings come from the SentiStrength data sets.<br>
+² Held-out GoEmotions comments where at least three raters each gave the same class. This is easier than Reddit in general.
 
----
+**Clearly one side or the other.** How often the model picks the right side when the text is positive or negative:
 
-## Running the notebook
+| Test set | Original model | Public tweet model | This model |
+|---|---|---|---|
+| YouTube comments ¹ | 81.6 | 93.0 | **93.5** |
+| Digg comments ¹ | 80.7 | 89.4 | **90.0** |
+| Second tweet set ¹ | 85.0 | 92.5 | **92.8** |
+| Tweets (TweetEval) | 83.7 | 95.1 | **95.9** |
+| Reddit, raters agree ² | 90.3 | 94.4 | **98.0** |
+| DynaSent | 68.8 | 77.3 | **91.3** |
 
-The notebook in `notebooks/finetune_roberta_sst2_sentiment.ipynb` walks through the whole flow: loading data, tokenizing, training, evaluating the final checkpoint, and publishing to the Hub. It is designed to run on a free T4 GPU in Google Colab. To publish from the notebook you will need a write token from [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens).
+**Only when it is sure.** Accuracy of this model on the texts where its confidence is at least 90%:
 
----
+| Test set | Accuracy | Share of texts answered |
+|---|---|---|
+| YouTube comments ¹ | 92.3 | 45% |
+| Digg comments ¹ | 93.1 | 23% |
+| Second tweet set ¹ | 89.5 | 40% |
+| Tweets (TweetEval) | 92.8 | 21% |
+| Reddit, raters agree ² | 98.9 | 51% |
+| DynaSent | 96.5 | 41% |
+| SST-2 | 99.0 | 67% |
+| IMDB | 98.9 | 63% |
+| Yelp | 99.0 | 82% |
+| Amazon | 99.6 | 82% |
 
-## Repository structure
+All scores, including macro-F1, are in [`results/scores.json`](results/scores.json).
 
-```
-.
-├── notebooks/
-│   └── finetune_roberta_sst2_sentiment.ipynb   # the full tutorial notebook
-├── scripts/
-│   ├── evaluate_sst2.py                        # evaluate the checkpoint on SST-2
-│   └── upload_to_hf.py                         # push the checkpoint to the Hub
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
+### Limits
 
-> The trained model files (weights, config, tokenizer) are **not stored in this repository** — the `model.safetensors`
-> alone is ~500MB, over GitHub's 100MB per-file limit. They live on the Hugging Face Hub instead, at
-> `https://huggingface.co/mohsinakh/roberta-base-sst2-sentiment`, and are loaded via `from_pretrained`.
+- **Neutral is the hard part.** People often disagree about it, so three-way scores on real comments stay around 67 to 74%.
+- **The public tweet model is as good on comment sites that this model never got labels for.** On YouTube and Digg it is level or slightly ahead. This model is clearly better on Reddit, reviews and DynaSent.
+- **One run, one seed.** Differences of about a point between models can be chance.
+- English only, trained on short texts. Long texts are cut to their start and end in the reported scores.
+- Some of the training data has unknown or restrictive terms (for example Yelp and TweetEval). Check them before commercial use.
 
----
+## How it was trained
 
-## Training configuration
+1. **Data.** `scripts/build_data.py` builds 213,100 labelled texts from SST-2, IMDB, Yelp, Amazon, TweetEval, GoEmotions (Reddit) and DynaSent. Any training text that shares an eight-word run with a dev or test text is removed.
+2. **Stage 1.** `scripts/train.py` fine-tunes [`twitter-roberta-large`](https://huggingface.co/cardiffnlp/twitter-roberta-large-2022-154m), which was pretrained on tweets, for 2 epochs: batch 32, learning rate 1e-5 with lower rates for earlier layers, warmup and cosine decay, label smoothing, and averaged weights.
+3. **Stage 2.** The average of stage 1 and the [public tweet model](https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest) scored best on dev data. `scripts/distill.py` teaches that average to one model, using 110,000 unlabelled YouTube and Reddit comments and 70,000 labelled texts. The result matches the pair: 70.63 against 70.61 mean macro-F1 on dev.
 
-| Setting | Value |
-|---------|-------|
-| Base model | `roberta-base` |
-| Batch size | 8 |
-| Epochs | 3 |
-| Learning rate | 5e-5 |
-| Weight decay | 0.01 |
-| Optimizer | AdamW |
-| Validation | every 500 steps |
-| Checkpointing | every 500 steps (`checkpoint-500` through `checkpoint-3750`) |
-| Metric | Accuracy (GLUE SST-2) |
-
----
-
-## Publishing to Hugging Face
-
-From inside the notebook, section 8 covers this. The quick version:
-
-```python
-from huggingface_hub import notebook_login
-
-notebook_login()  # enter a write token
-
-model.push_to_hub("mohsinakh/roberta-base-sst2-sentiment")
-tokenizer.push_to_hub("mohsinakh/roberta-base-sst2-sentiment")
-```
-
-There is also a script in `scripts/upload_to_hf.py` if you prefer the command line. The model for this repository is already live at:
-
-```
-https://huggingface.co/mohsinakh/roberta-base-sst2-sentiment
-```
-
-Just `git clone https://github.com/mohsinakh/roberta-base-sst2-sentiment` and you can start from there.
-
----
-
-## Reproducing locally
+Models were chosen on dev data only, which includes four forum and social media sets that stage 1 and stage 2 did not train on.
 
 ```bash
 git clone https://github.com/mohsinakh/roberta-base-sst2-sentiment
 cd roberta-base-sst2-sentiment
-
-python -m venv .venv
-source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+
+python scripts/build_data.py                                          # downloads about 2 GB
+python scripts/train.py --out models/stage1                           # about 80 minutes on a T4
+python scripts/distill.py --student models/stage1 --out models/final  # about 45 minutes on a T4
+python scripts/evaluate.py models/final
 ```
 
-If you want to run the notebook headlessly:
+Add `--limit 200` to `train.py`, or `--limit 10` to `distill.py`, for a quick try without a GPU. The published model was trained with the same settings on free Colab and Kaggle GPUs. These scripts are a tidied version of the ones used there, tested with small runs.
 
-```bash
-jupyter nbconvert --to notebook --execute notebooks/finetune_roberta_sst2_sentiment.ipynb
+## The original SST-2 model, and what held it back
+
+[The notebook](notebooks/finetune_roberta_sst2_sentiment.ipynb) fine-tunes `roberta-base` on SST-2 and scores 83.83% on the validation set. That is low for this model, and the training settings were the reason:
+
+| Run | Training sentences | Settings | SST-2 validation accuracy |
+|---|---|---|---|
+| Published model | 10,000 | batch 8, learning rate 5e-5, no warmup | 83.83% |
+| Safer settings | 10,000 | batch 32, 2e-5, 10% warmup, 3 epochs | 93.35% |
+| Safer settings, all data | 67,349 | batch 32, 2e-5, 6% warmup, 2 epochs | 94.04% |
+
+The settings were changed together, one seed each. An earlier version of this page said 6,000 training sentences. The published training log shows 10,000: 3 epochs of 1,250 steps with batch 8.
+
+## Files
+
+```
+notebooks/finetune_roberta_sst2_sentiment.ipynb   the original SST-2 walkthrough
+scripts/build_data.py                             downloads and builds the training, dev and test data
+scripts/train.py, scripts/distill.py              the two training stages
+scripts/evaluate.py                               scores any sentiment model on every test set
+scripts/common.py                                 shared code
+scripts/evaluate_sst2.py, scripts/upload_to_hf.py helpers for the original model
+results/scores.json                               all test scores
 ```
 
----
-
-## A note on the accuracy number
-
-The 83.83% figure comes from running the checkpoint against the 872-example validation split. The official SST-2 test split ships with its labels hidden, so it can only be used for sample predictions rather than a final score.
-
----
+Model weights are on the Hugging Face Hub, not in this repository.
 
 ## References
 
-- [RoBERTa: A Robustly Optimized BERT Pretraining Approach](https://arxiv.org/abs/1907.11692)
-- [GLUE benchmark and SST-2](https://gluebenchmark.com/)
-- [Transformers Trainer documentation](https://huggingface.co/docs/transformers/main_classes/trainer)
-- [`roberta-base`](https://huggingface.co/roberta-base)
+- [RoBERTa](https://arxiv.org/abs/1907.11692), [TimeLMs](https://arxiv.org/abs/2202.03829) (the tweet models), [TweetEval](https://arxiv.org/abs/2010.12421)
+- [GoEmotions](https://arxiv.org/abs/2005.00547), [DynaSent](https://arxiv.org/abs/2012.15349), [SST-2 in GLUE](https://gluebenchmark.com/)
+- [SentiStrength](http://sentistrength.wlv.ac.uk/), the human-rated YouTube, Digg and forum comments
